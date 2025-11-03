@@ -1,0 +1,18 @@
+# LangGraph Examples - Requirements
+# Python 3.9+ required
+
+# Core dependencies
+langgraph>=0.0.20
+langchain>=0.1.0
+langchain-core>=0.1.0
+
+# Optional: For LLM integration (uncomment as needed)
+# langchain-openai>=0.0.5
+# langchain-anthropic>=0.1.0
+
+# Optional: For vector stores and embeddings (RAG example)
+# faiss-cpu>=1.7.4
+# sentence-transformers>=2.2.0
+
+# Utilities
+python-dotenv>=1.0.0

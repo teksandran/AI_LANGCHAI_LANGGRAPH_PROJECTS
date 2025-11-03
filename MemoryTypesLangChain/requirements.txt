@@ -1,0 +1,33 @@
+# Core LangChain dependencies
+langchain==0.3.0
+langchain-community==0.3.0
+langchain-openai==0.2.0
+langchain-anthropic==0.2.0
+
+# OpenAI
+openai==1.51.0
+
+# Environment variables
+python-dotenv==1.0.1
+
+# Vector stores and embeddings
+faiss-cpu==1.8.0
+chromadb==0.5.0
+
+# External storage backends
+redis==5.0.8
+pymongo==4.8.0
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.35
+
+# AWS for DynamoDB
+boto3==1.35.0
+
+# Zep
+zep-python==2.0.0
+
+# DataStax Astra DB
+astrapy==1.5.0
+
+# Utilities
+tiktoken==0.7.0

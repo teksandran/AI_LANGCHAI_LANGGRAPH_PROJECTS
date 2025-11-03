@@ -1,0 +1,41 @@
+{
+  "name": "prompt-agent-graph-combinations",
+  "version": "1.0.0",
+  "description": "Comprehensive implementations of LangChain/LangGraph layer combinations",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "verify": "node verify-setup.js",
+    "react-example": "node examples/01_react_tool_orchestration.js",
+    "plan-execute": "node examples/02_plan_and_execute.js",
+    "reflection": "node examples/03_reflection_agent.js",
+    "rag": "node examples/04_rag_retrieval.js",
+    "router": "node examples/05_router_conditional.js",
+    "supervisor": "node examples/06_supervisor_multiagent.js",
+    "combined": "node examples/07_combined_react_reflection.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "keywords": [
+    "langchain",
+    "langgraph",
+    "agent",
+    "prompt",
+    "graph",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/anthropic": "^0.3.0",
+    "@langchain/openai": "^0.3.0",
+    "@langchain/core": "^0.3.0",
+    "@langchain/community": "^0.3.0",
+    "langchain": "^0.3.0",
+    "langgraph": "^0.2.0",
+    "dotenv": "^16.4.5",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

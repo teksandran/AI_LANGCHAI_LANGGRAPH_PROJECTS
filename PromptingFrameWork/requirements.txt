@@ -1,0 +1,22 @@
+# Core LangChain dependencies
+langchain==0.1.0
+langchain-openai==0.0.2
+langchain-core==0.1.10
+langchain-community==0.0.12
+
+# LangGraph for ReAct agent
+langgraph==0.0.20
+
+# OpenAI API
+openai==1.7.1
+
+# Vector store for dynamic few-shot examples
+faiss-cpu==1.7.4
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Utilities
+tiktoken==0.5.2
+pydantic==2.5.3
+pydantic-settings==2.1.0

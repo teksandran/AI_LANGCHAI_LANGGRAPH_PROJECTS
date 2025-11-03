@@ -1,0 +1,30 @@
+# LangChain and LangGraph Pattern Types
+# Requirements file for all pattern implementations
+
+# Core LangChain dependencies
+langchain==0.1.0
+langchain-openai==0.0.2
+langchain-community==0.0.10
+
+# OpenAI
+openai==1.6.1
+
+# LangChain Hub (for pulling prompts)
+langchainhub==0.1.14
+
+# Additional tools and utilities
+python-dotenv==1.0.0
+
+# For web search and tools (optional)
+wikipedia==1.4.0
+requests==2.31.0
+
+# For async operations (optional)
+asyncio==3.4.3
+
+# Type hints and development
+typing-extensions==4.9.0
+
+# Optional: For advanced features
+# langgraph==0.0.1  # Uncomment if using LangGraph
+# langsmith==0.0.77  # Uncomment for LangSmith tracing

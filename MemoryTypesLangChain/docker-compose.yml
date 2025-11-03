@@ -1,0 +1,154 @@
+version: '3.8'
+
+services:
+  # Redis for RedisChatMessageHistory
+  redis:
+    image: redis:7-alpine
+    container_name: langchain-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # MongoDB for MongoDBChatMessageHistory
+  mongodb:
+    image: mongo:7
+    container_name: langchain-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: langchain_memory
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # PostgreSQL for PostgresChatMessageHistory
+  postgres:
+    image: postgres:16-alpine
+    container_name: langchain-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: langchain
+      POSTGRES_PASSWORD: langchain_password
+      POSTGRES_DB: langchain_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-postgres.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langchain"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Zep for ZepMemory (long-term memory service)
+  zep:
+    image: ghcr.io/getzep/zep:latest
+    container_name: langchain-zep
+    ports:
+      - "8000:8000"
+    environment:
+      ZEP_STORE_TYPE: postgres
+      ZEP_STORE_POSTGRES_DSN: postgres://zep:zep_password@zep-postgres:5432/zep
+      ZEP_AUTH_SECRET: your-secret-key-change-in-production
+      ZEP_DEVELOPMENT: "true"
+    depends_on:
+      zep-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # PostgreSQL for Zep
+  zep-postgres:
+    image: postgres:16-alpine
+    container_name: langchain-zep-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: zep
+      POSTGRES_PASSWORD: zep_password
+      POSTGRES_DB: zep
+    volumes:
+      - zep-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zep"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # RedisInsight - Redis GUI (Optional)
+  redis-insight:
+    image: redis/redisinsight:latest
+    container_name: langchain-redis-insight
+    ports:
+      - "5540:5540"
+    volumes:
+      - redis-insight-data:/data
+    profiles:
+      - tools
+
+  # Mongo Express - MongoDB GUI (Optional)
+  mongo-express:
+    image: mongo-express:latest
+    container_name: langchain-mongo-express
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: password
+      ME_CONFIG_MONGODB_URL: mongodb://admin:password@mongodb:27017/
+      ME_CONFIG_BASICAUTH: "false"
+    depends_on:
+      - mongodb
+    profiles:
+      - tools
+
+  # pgAdmin - PostgreSQL GUI (Optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: langchain-pgadmin
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@langchain.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    profiles:
+      - tools
+
+volumes:
+  redis-data:
+    driver: local
+  mongodb-data:
+    driver: local
+  postgres-data:
+    driver: local
+  zep-postgres-data:
+    driver: local
+  redis-insight-data:
+    driver: local
+  pgadmin-data:
+    driver: local
+
+networks:
+  default:
+    name: langchain-memory-network

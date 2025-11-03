@@ -1,0 +1,42 @@
+{
+  "name": "langchain-memory-types",
+  "version": "1.0.0",
+  "description": "Complete examples of 20+ LangChain memory types",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "basic": "node examples/01-basic-memories.js",
+    "advanced": "node examples/02-advanced-memories.js",
+    "external": "node examples/03-external-storage.js",
+    "cloud": "node examples/04-cloud-storage.js",
+    "conceptual": "node examples/05-conceptual-memories.js",
+    "all": "npm run basic && npm run advanced && npm run external && npm run cloud && npm run conceptual"
+  },
+  "keywords": [
+    "langchain",
+    "memory",
+    "ai",
+    "llm",
+    "chatbot"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@langchain/anthropic": "^0.3.0",
+    "@langchain/openai": "^0.3.0",
+    "@langchain/community": "^0.3.0",
+    "@langchain/core": "^0.3.0",
+    "langchain": "^0.3.0",
+    "dotenv": "^16.4.5",
+    "redis": "^4.6.13",
+    "better-sqlite3": "^11.0.0",
+    "mongodb": "^6.3.0",
+    "@datastax/astra-db-ts": "^1.0.0",
+    "pg": "^8.11.3",
+    "ioredis": "^5.3.2",
+    "zep-cloud": "^1.0.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0"
+  }
+}
